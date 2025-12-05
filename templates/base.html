@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}FlaskRecords{% endblock %}</title>
+    <style>
+        
+        :root {
+            --pink-bg: #fdf5f5; 
+            --pink-accent: #e8a9b2; 
+            --pink-link-hover: #c47683; 
+            --text-color: #333333;
+        }
+
+        body { 
+            font-family: 'Arial', sans-serif; 
+            margin: 0; 
+            background-color: var(--pink-bg); 
+            color: var(--text-color);
+        }
+        
+        
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 30px;
+            background-color: white; 
+            border-radius: 12px; 
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08); 
+        }
+
+        /* Navigation Styling */
+        nav { 
+            margin-bottom: 20px; 
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--pink-accent); 
+        }
+        nav a { 
+            margin-right: 15px; 
+            text-decoration: none; 
+            color: var(--pink-accent); 
+            font-weight: bold;
+        }
+        nav a:hover {
+            color: var(--pink-link-hover);
+            text-decoration: underline;
+        }
+        
+        h1 {
+            color: var(--pink-link-hover);
+            margin-top: 0;
+        }
+
+        
+        a {
+            color: var(--pink-accent);
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+            color: var(--pink-link-hover);
+        }
+
+
+        .flash-messages { margin: 20px 0; }
+        .alert {
+            padding: 12px 20px;
+            border-radius: 6px; 
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+        .alert-success {
+            background-color: #e6f7e9; 
+            color: #387242;
+            border: 1px solid #c2e9c7;
+        }
+        .alert-error, .alert-danger {
+            background-color: #faeaea; 
+            color: #a13d42;
+            border: 1px solid #f2c7c7;
+        }
+        .alert-info {
+            background-color: #e9f5fa; 
+            color: #436e87;
+            border: 1px solid #c7dff2;
+        }
+        .alert-warning {
+            background-color: #fffbe6; 
+            color: #8f7c32;
+            border: 1px solid #f2e9c7;
+        }
+        
+        .form-group { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; color: var(--pink-link-hover); }
+        input[type="text"], input[type="password"], textarea {
+            width: 100%;
+            max-width: 500px;
+            padding: 10px;
+            border: 1px solid var(--pink-accent); 
+            border-radius: 4px;
+            font-family: Arial, sans-serif;
+        }
+        
+        .btn, button[type="submit"] {
+            background-color: var(--pink-accent);
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: background-color 0.3s;
+        }
+        .btn:hover, button[type="submit"]:hover {
+            background-color: var(--pink-link-hover);
+        }
+   
+        ul { list-style: none; padding: 0; }
+        ul li { 
+            border: 1px solid var(--pink-bg); 
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            transition: background-color 0.2s;
+        }
+        ul li:hover {
+            background-color: var(--pink-bg);
+        }
+        ul li strong { color: var(--pink-link-hover); }
+        
+        .errors {
+            color: #dc3545;
+            margin: 5px 0;
+            padding-left: 20px;
+        }
+        .errors li { margin: 2px 0; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <nav>
+            <a href="{{ url_for('list_records') }}">Home</a>
+            <a href="{{ url_for('about') }}">About</a>
+        </nav>
+        
+                <div class="flash-messages">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+        </div>
+        
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>

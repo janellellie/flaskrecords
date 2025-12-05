@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}{{ record.title }}{% endblock %}
+
+{% block content %}
+<h1>{{ record.title }}</h1>
+<small>Created: {{ record.created_at }}</small>
+
+{% if record.content %}
+    <div style="margin: 20px 0; padding: 10px; border: 1px solid #ddd;">
+        {{ record.content|safe }}
+    </div>
+{% endif %}
+
+<div>
+    <a href="{{ url_for('edit_record', id=record.id) }}">Edit</a>
+    <form method="POST" action="{{ url_for('delete_record', id=record.id) }}" style="display: inline;">
+        <button type="submit" onclick="return confirm('Are you sure?')">Delete</button>
+    </form>
+    <a href="{{ url_for('list_records') }}">Back to list</a>
+</div>
+{% endblock %}
